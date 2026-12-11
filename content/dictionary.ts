@@ -90,7 +90,7 @@ const pt = {
         "No plano gratuito, o Gemini falhou em cerca de um terço das chamadas e o Groq errava dias da semana. Por isso o Groq passou a ser o primeiro da fila, e datas e horas explícitas passaram a ser calculadas, não adivinhadas.",
       stats: [
         { value: "88/88", label: "verificações com IA real" },
-        { value: "77", label: "testes automatizados" },
+        { value: "79", label: "testes automatizados" },
         { value: "PT/EN", label: "regras e respostas nos dois idiomas" },
       ],
       links: { site: "Chat web", bot: "Bot no Telegram", repo: "Código" },
@@ -230,7 +230,7 @@ const en: Dictionary = {
         "On the free tier, Gemini failed about a third of the calls and Groq got weekdays wrong. So Groq moved to the front of the queue, and explicit dates and times are now computed instead of guessed.",
       stats: [
         { value: "88/88", label: "checks with the real AI" },
-        { value: "77", label: "automated tests" },
+        { value: "79", label: "automated tests" },
         { value: "PT/EN", label: "rules and replies in both languages" },
       ],
       links: { site: "Web chat", bot: "Telegram bot", repo: "Code" },
