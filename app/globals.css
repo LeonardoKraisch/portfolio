@@ -145,11 +145,6 @@ main {
   padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 3.5rem);
   max-width: 56rem;
 }
-.hero-name {
-  margin: 0 0 1rem;
-  font-weight: 600;
-  color: var(--muted);
-}
 .hero h1 {
   margin: 0;
   max-width: 21ch;

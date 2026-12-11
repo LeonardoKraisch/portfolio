@@ -27,7 +27,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <main id="main">
         <section className="hero">
-          <p className="hero-name">{t.hero.name}</p>
           <h1>{t.hero.thesis}</h1>
           <p className="lede">{t.hero.lede}</p>
           <p className="hero-links">

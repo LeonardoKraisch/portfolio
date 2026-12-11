@@ -28,14 +28,14 @@ const pt = {
   nav: { projects: "Projetos", experience: "Experiência", contact: "Contato", other: "English", otherHref: "/en", skip: "Pular para o conteúdo" },
   hero: {
     name: "Leonardo Kraisch",
-    thesis: "Desenvolvedor full-stack. Construo software em que a IA trabalha com rédea curta.",
+    thesis: "Desenvolvedor full‑stack. Construo software em que a IA trabalha com rédea curta.",
     lede: "Há quatro anos modernizo sistemas bancários na T-Systems: React, .NET e testes que seguram migração grande. Nos projetos pessoais, levo o mesmo cuidado para agentes de IA, que podem errar sem que o cliente veja o erro.",
   },
   demo: {
     figure: "Figura 1",
-    caption: "O agente de agendamento, ao vivo. À esquerda, a conversa; à direita, a revisão: o que a IA leu e o que as regras corrigiram antes de responder.",
+    caption: "O agente de agendamento, ao vivo: a conversa e a revisão de cada mensagem, com o que a IA leu e o que as regras corrigiram antes de responder.",
     note: "O negócio de exemplo é uma barbearia brasileira. Os agendamentos não são reais.",
-    placeholder: "Escreva um pedido",
+    placeholder: "Ex.: corte amanhã às 15h",
     send: "Enviar",
     tryLabel: "Experimente",
     suggestions: [
@@ -57,7 +57,7 @@ const pt = {
       intentSwap: "Pedido de serviço lido como conversa: vale a leitura de agendamento.",
       result: "Decisão",
       offTopic: "Fora do assunto. O bot só responde com um texto fixo.",
-      fields: { intent: "intenção", service: "serviço", date: "data", time: "hora", professional: "profissional", output: "saída" },
+      fields: { intent: "intenção", service: "serviço", serviceId: "serviço", date: "data", time: "hora", timePreference: "hora", professional: "profissional", professionalId: "profissional", output: "saída" },
     },
     offline: "A demo não respondeu. Tente de novo em instantes ou use o site do Agendador.",
     rateLimited: "Muitas mensagens em pouco tempo. Aguarde um minuto.",
@@ -166,14 +166,14 @@ const en: Dictionary = {
   nav: { projects: "Projects", experience: "Experience", contact: "Contact", other: "Português", otherHref: "/pt", skip: "Skip to content" },
   hero: {
     name: "Leonardo Kraisch",
-    thesis: "Full-stack developer. I build software where AI works on a short leash.",
+    thesis: "Full‑stack developer. I build software where AI works on a short leash.",
     lede: "For four years I've been modernizing banking systems at T-Systems: React, .NET, and the tests that keep a large migration safe. In my own projects I bring the same care to AI agents, which can be wrong without the customer ever seeing it.",
   },
   demo: {
     figure: "Figure 1",
-    caption: "The scheduling agent, live. On the left, the conversation; on the right, the review: what the AI read and what the rules corrected before replying.",
+    caption: "The scheduling agent, live: the conversation and the review of each message, showing what the AI read and what the rules corrected before replying.",
     note: "The sample business is a Brazilian barbershop, so the bot replies in Portuguese. Bookings are not real.",
-    placeholder: "Type a request (Portuguese works best)",
+    placeholder: "Try: corte amanhã às 15h",
     send: "Send",
     tryLabel: "Try",
     suggestions: [
@@ -195,7 +195,7 @@ const en: Dictionary = {
       intentSwap: "A service request read as small talk: the booking reading wins.",
       result: "Decision",
       offTopic: "Off topic. The bot only answers with a fixed text.",
-      fields: { intent: "intent", service: "service", date: "date", time: "time", professional: "professional", output: "output" },
+      fields: { intent: "intent", service: "service", serviceId: "service", date: "date", time: "time", timePreference: "time", professional: "professional", professionalId: "professional", output: "output" },
     },
     offline: "The demo didn't respond. Try again in a moment, or use the Agendador site.",
     rateLimited: "Too many messages in a short time. Please wait a minute.",
