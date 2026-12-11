@@ -5,7 +5,6 @@ import type { Dictionary } from "../content/dictionary.ts";
 import { intentFields, parseCorrection, rawFields, type Trace } from "../lib/trace.ts";
 
 const API = process.env.NEXT_PUBLIC_AGENDADOR_URL ?? "https://agendador-three.vercel.app";
-const BUSINESS = "barbearia-centro";
 
 type Option = { label: string; value: string };
 type Line = { from: "bot" | "user"; text: string; options?: Option[]; chosen?: string };
@@ -29,14 +28,14 @@ export function AgentDemo({ t }: { t: Dictionary["demo"] }) {
         "content-type": "application/json",
         ...(session.current ? { "x-agendador-session": session.current } : {}),
       },
-      body: JSON.stringify({ businessId: BUSINESS, messageId: crypto.randomUUID(), text, trace: true }),
+      body: JSON.stringify({ businessId: t.business, messageId: crypto.randomUUID(), text, trace: true }),
     });
     if (res.status === 429) throw new Error("rate");
     if (!res.ok) throw new Error(String(res.status));
     const data = (await res.json()) as { messages: Line[]; trace?: Trace; session?: string };
     if (data.session) session.current = data.session;
     return data;
-  }, []);
+  }, [t.business]);
 
   const send = useCallback(
     async (text: string, display?: string) => {
@@ -64,7 +63,7 @@ export function AgentDemo({ t }: { t: Dictionary["demo"] }) {
     (async () => {
       try {
         let data = await call("/start");
-        if (data.messages.some((m) => /nome/i.test(m.text))) data = await call("Visitante");
+        if (data.messages.some((m) => /nome|name/i.test(m.text))) data = await call(t.visitorName);
         if (!cancelled) setLines(data.messages.map((m) => ({ ...m, from: "bot" as const })));
       } catch {
         if (!cancelled) setNotice(t.offline);
@@ -73,7 +72,7 @@ export function AgentDemo({ t }: { t: Dictionary["demo"] }) {
     return () => {
       cancelled = true;
     };
-  }, [call, t.offline]);
+  }, [call, t.offline, t.visitorName]);
 
   useEffect(() => {
     const el = logRef.current;
